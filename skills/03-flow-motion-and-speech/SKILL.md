@@ -20,9 +20,9 @@ Generate copy-paste-ready bilingual Google Flow prompts that animate Start/End F
 2. **Select the Right Video Model**:
    - **Omni Flash 1.2 (Recommended)**: Best for **10s clips** (supports `3s–10s`, up to `15s` on paid plans), Start + End Frames, **Ingredients at any length** (reference assets via `@AssetName`), and **Taiwanese Mandarin speech / custom voices**.
    - **Veo 3.1 Lite**: Good for straightforward `4s`, `6s`, or `8s` clips (Frames / Text-to-Video) and `Extend` on `8s` clips. Note: in Veo 3.1, **Ingredients mode is `8s` only**; Veo 3.1 Fast/Quality & Omni Flash 1.1 retire Dec 5, 2026.
-3. **Credit-Saving Strategy**:
-   - Generate **1 candidate first** at **Omni Flash 1.2 `360p` draft mode** (half the credits of `720p`) to verify motion and Taiwanese Mandarin pronunciation.
-   - Once verified, upscale/re-generate at **720p / 1080p** (or **4K** on Google AI Ultra) for final assembly.
+3. **Credit-Saving & Resolution Strategy**:
+   - Generate **1 candidate first** at **Omni Flash 1.2 `360p` draft mode** (`640×360` for `16:9` / `360×640` for `9:16`, half the credits of `720p`) to verify motion and Taiwanese Mandarin pronunciation.
+   - Once verified, upscale/re-generate at **`720p`** (`1280×720` / `720×1280`), **`1080p`** (`1920×1080` / `1080×1920`), or **`4K`** (`3840×2160` / `2160×3840` on Google AI Ultra) for final assembly.
 
 ## Bilingual Prompt Structure
 

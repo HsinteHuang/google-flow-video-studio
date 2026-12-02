@@ -60,4 +60,4 @@ For each segment `01..N`, generate **2 image candidates** (0 video credits in Fl
 
 - **Safety Filter Failures**: Avoid depicting realistic minors/children, real living celebrities, or graphic violence/gore; use stylized/symbolic framing instead.
 - **Morphing / Cross-Fades**: Never pair an unrelated End Frame with a Start Frame; always edit from the Start Frame.
-- **Aspect Ratio Mismatch**: Generate every still image in the exact final video aspect ratio (`16:9` or `9:16`).
+- **Aspect Ratio & Resolution Mismatch**: Generate every still image in the exact final video aspect ratio (`16:9` or `9:16`) at **at least 720p–1080p** (`1280×720` / `1920×1080` for `16:9`; `720×1280` / `1080×1920` for `9:16`). Avoid low-resolution `<720p` source frames—motion exaggerates blur and compression artifacts.

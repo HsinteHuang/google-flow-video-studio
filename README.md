@@ -39,6 +39,7 @@ If the runtime environment does not support executing Python, compute segments d
 - **Taiwanese Mandarin Speech**: Embed quoted dialogue directly in every segment prompt with `spoken in natural Taiwanese Mandarin Chinese`, paced at **~25–35 Traditional Chinese characters per 10s**.
 - **Audio & Text Hygiene**: Append `no music, no on-screen text` to Flow video prompts when layering an external BGM track; enforce `instrumental only, no vocals` on BGM prompts.
 - **Naming Standard**: Zero-padded `snake_case` English filenames (`00_char_...`, `00_cover_...`, `NN_segNN_...`, `90_bgm_...`, `98_ending_...`, `99_final_...`).
+- **Resolution & Pixel Standard**: Generate still frames at `>= 1280×720` / `1920×1080` (`16:9`) or `720×1280` / `1080×1920` (`9:16`). Test video at `360p` (`640×360` / `360×640`), then export `720p`, `1080p`, or `4K` (`3840×2160`).
 - **Safety Compliance**: Never depict realistic minors/children, real living celebrities, or graphic violence/gore.
 
 ---
