@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Flow Video Studio — 模組化 AI 短片製作指南</title>
+  <meta name="description" content="專為 Google Flow (Omni Flash 1.2 / Veo 3.1 Lite / Nano Banana Pro) 設計的模組化 AI 短片製作流程與操作圖解。" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1b2440;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    header { padding: 56px 0 36px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .subtitle { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .hero-img-wrap {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 16px;
+    }
+    .hero-img-wrap img { width: 100%; display: block; object-fit: cover; max-height: 460px; }
+
+    /* Section */
+    section { padding: 42px 0; }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .section-desc { color: var(--muted); margin-bottom: 28px; }
+
+    /* Visual Icon Pipeline */
+    .pipeline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px; position: relative;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 18px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .step-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .step-top { display: flex; align-items: center; justify-content: space-between; }
+    .step-num {
+      font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+    }
+    .step-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+    .step-tag { font-size: 0.78rem; color: var(--emerald); font-family: ui-monospace, monospace; margin-top: auto; }
+
+    /* Showcase Grid */
+    .showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .media-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .media-body { padding: 20px; }
+    .media-body h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .media-body p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Rules & Code */
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .rule-item {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .rule-item strong { color: var(--amber); display: block; margin-bottom: 4px; font-size: 0.95rem; }
+    .rule-item span { font-size: 0.88rem; color: var(--muted); }
+
+    .code-box {
+      background: #070b16; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem; color: #cbd5e1; overflow-x: auto; position: relative;
+    }
+    .copy-btn {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px; text-align: center;
+      color: var(--muted); font-size: 0.88rem; margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Google Flow · Omni Flash 1.2 · Veo 3.1 Lite · Nano Banana Pro</div>
+      <h1>Google Flow Video Studio</h1>
+      <p class="subtitle">
+        從主題企劃、10 秒自動拆段、人物三視圖定妝照、首尾連戲影格，到台灣中文發音提示詞與純器樂混音的模組化 AI 短片工作流。
+      </p>
+      <div class="hero-img-wrap">
+        <img src="assets/workflow_hero.jpg" alt="Google Flow Video Studio 工作流視覺示意圖" />
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">五步驟圖示化操作流程</h2>
+      <p class="section-desc">依據 <code>skills/00</code>～<code>04</code> 模組順序執行，或針對單一階段獨立呼叫。</p>
+      <div class="pipeline">
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">00 總索引</span>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+          </div>
+          <h3>任務路由與護欄</h3>
+          <p>判斷全流程製作或單階段需求，套用模型與安全審查護欄。</p>
+          <span class="step-tag">00-google-flow-video-studio</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">01 前期企劃</span>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+            </div>
+          </div>
+          <h3>劇本與 10 秒拆段</h3>
+          <p>產出 3 組劇名、分場劇本，並以腳本算出時間軸與編號英文檔名。</p>
+          <span class="step-tag">01-flow-preproduction-planner</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">02 視覺資產</span>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <h3>定妝照與首尾影格</h3>
+          <p>用生圖模式（0 影片點數）產出三視圖、封面封底與首尾連戲圖。</p>
+          <span class="step-tag">02-flow-visual-assets</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">03 動態發音</span>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <h3>動態運鏡與中文對白</h3>
+          <p>切換 Video → Frames，先用 360p 草稿測試動作與台灣中文發音。</p>
+          <span class="step-tag">03-flow-motion-and-speech</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">04 配樂混音</span>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+          </div>
+          <h3>純器樂 BGM 與成片</h3>
+          <p>Scenebuilder 串接修剪，外部剪輯壓低 BGM 至 20%–30% 匯出。</p>
+          <span class="step-tag">04-flow-bgm-and-post</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">核心連戲技巧圖解（Stage 2）</h2>
+      <p class="section-desc">先用零影片點數鎖定角色外觀與首尾影格，可大幅降低進 Flow 算影片時的變形與重抽成本。</p>
+      <div class="showcase">
+        <div class="media-card">
+          <img src="assets/character_turnaround_example.jpg" alt="人物三視圖定妝照範例" />
+          <div class="media-body">
+            <h3>人物三視圖定妝照（<code>00_char_...</code>）</h3>
+            <p>
+              在中性淺灰棚拍背景生成正面、側面、背面三視圖，搭配固定不變的特徵描述（Invariant Descriptor Block），作為 Google Flow <strong>Ingredients</strong> 的核心參考。
+            </p>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="assets/start_end_frames_example.jpg" alt="首尾照片連戲編輯範例" />
+          <div class="media-body">
+            <h3>首尾照片編輯法（<code>01_start</code> → <code>02_end</code>）</h3>
+            <p>
+              絕不憑空重畫尾張照片！將首張影格傳入參考圖，只修改動作、表情或鏡頭距離（Delta），鎖定光影、服裝與背景，確保 10 秒動畫順暢不穿幫。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Google Flow 必守規則清單</h2>
+      <p class="section-desc">已通過 10 輪規則審核的實戰規範：</p>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <strong>1. 務必切換模式</strong>
+          <span>Flow 預設為 Nano Banana Pro（生圖），算影片前需手動改為 <code>Video → Frames</code> 或 <code>Ingredients</code>。</span>
+        </div>
+        <div class="rule-item">
+          <strong>2. 選對模型與片長</strong>
+          <span>10 秒與台灣中文對白首選 <strong>Omni Flash 1.2</strong>；4/6/8 秒可用 <strong>Veo 3.1 Lite</strong>（Veo 3.1 Ingredients 限 8 秒）。</span>
+        </div>
+        <div class="rule-item">
+          <strong>3. 360p 草稿省點數</strong>
+          <span>Omni Flash 1.2 先用 <code>360p</code>（點數為 720p 一半）驗證動作與發音，滿意後再升 <code>720p / 1080p</code>。</span>
+        </div>
+        <div class="rule-item">
+          <strong>4. 台灣中文語速控制</strong>
+          <span>每 10 秒台詞控制在 <strong>25–35 個繁體中文字</strong>，以引號內嵌於 prompt 並註明 <code>spoken in natural Taiwanese Mandarin Chinese</code>。</span>
+        </div>
+        <div class="rule-item">
+          <strong>5. 音訊與字幕防衝突</strong>
+          <span>需要外掛 BGM 時，影片 prompt 務必加上 <code>no music, no on-screen text</code>；BGM 提示詞則鎖定 <code>instrumental only, no vocals</code>。</span>
+        </div>
+        <div class="rule-item">
+          <strong>6. 統一英文編號檔名</strong>
+          <span>依 <code>00_char_</code>、<code>00_cover_</code>、<code>01_seg01_</code>、<code>90_bgm_</code>、<code>98_ending_</code>、<code>99_final_</code> 命名，剪輯排序零混亂。</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">快速執行分段腳本</h2>
+      <p class="section-desc">在專案根目錄執行 Stage 1 腳本，即可取得確定性的時間軸與檔名 JSON：</p>
+      <div class="code-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cmd').innerText); this.innerText='已複製'; setTimeout(()=>this.innerText='複製',1500);">複製</button>
+        <code id="cmd">python3 skills/01-flow-preproduction-planner/scripts/plan_segments.py --duration 40 --project taipei_rainy_cafe --characters mina_trench_coat --bgm-mood warm_lo_fi_piano</code>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/HsinteHuang/google-flow-video-studio">GitHub Repository</a> ·
+        Google Flow Video Studio Skills (<code>00</code>–<code>04</code>)
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
