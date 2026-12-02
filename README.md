@@ -34,7 +34,7 @@ If the runtime environment does not support executing Python, compute segments d
 ### 3. Non-Negotiable Google Flow Rules
 
 - **Default Model Switch**: Flow's prompt box opens on **Nano Banana Pro** (image). Always instruct switching to **Video → Frames** (or **Ingredients**).
-- **Video Model Selection**: Prefer **Omni Flash 1.2** (`3s–10s`, up to `15s` on paid plans, Taiwanese Mandarin speech, `360p` draft at half credits of `720p`, Ingredients at any length) or **Veo 3.1 Lite** (`4s/6s/8s`, `Extend` on `8s` clips; Ingredients mode is `8s` only). *Veo 3.1 Fast/Quality and Omni Flash 1.1 retire Dec 5, 2026.*
+- **Video Model Selection**: Prefer **Omni Flash 1.2** (`3s–10s`, Taiwanese Mandarin speech, `360p` draft at half credits of `720p`, Ingredients at any length; **Omni Extend** up to `15s` is manual and requires Google AI Plus/Pro/Ultra) or **Veo 3.1 Lite** (`4s/6s/8s`, `Extend` on `8s` clips; Ingredients mode is `8s` only). *Veo 3.1 Fast/Quality and Omni Flash 1.1 retire Dec 5, 2026.*
 - **Start/End Frame Continuity**: Never generate an End Frame from scratch—always edit from the Start Frame (`image_references`) with delta-only prompts. Keep one camera move and one primary action per `10s` segment.
 - **Taiwanese Mandarin Speech**: Embed quoted dialogue directly in every segment prompt with `spoken in natural Taiwanese Mandarin Chinese`, paced at **~25–35 Traditional Chinese characters per 10s**.
 - **Audio & Text Hygiene**: Append `no music, no on-screen text` to Flow video prompts when layering an external BGM track; enforce `instrumental only, no vocals` on BGM prompts.

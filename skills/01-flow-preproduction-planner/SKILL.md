@@ -45,7 +45,7 @@ python3 scripts/plan_segments.py --duration <TOTAL_SECONDS> --project <project_s
 ### Google Flow Segmentation & Model Rules
 
 - **Segment Count**: Split total duration `T` into `N = ceil(T / 10)` segments of up to 10 seconds each.
-- **Omni Flash 1.2 (Default for 10s & Chinese Speech)**: Supports `3s–10s` clips (up to `15s` on paid plans / Omni Extend), Start + End Frames, Ingredients at any length, custom voices, and `360p` draft mode (half credits of `720p`).
+- **Omni Flash 1.2 (Default for 10s & Chinese Speech)**: Supports `3s–10s` clips directly; **Omni Extend** (manual trigger on **Plus / Pro / Ultra** paid plans—does not auto-activate) extends a base clip up to `15s`. Supports Start + End Frames, Ingredients at any length, custom voices, and `360p` draft mode (half credits of `720p`).
 - **Veo 3.1 (Lite / Legacy)**: Supports `4s`, `6s`, or `8s` clips (Text-to-Video and Frames), `8s` only for Ingredients, and `Extend` on `8s` Veo 3.1 clips (generated with Veo 3.1 Lite). Note: Veo 3.1 Fast/Quality & Omni Flash 1.1 retire Dec 5, 2026—prefer **Omni Flash 1.2** or **Veo 3.1 Lite**.
 - **Remainder Segments**: If `T` is not a multiple of 10, use the nearest valid clip length (`4s`, `6s`, `8s`, or `10s`) and trim in **Scenebuilder** or an external editor.
 - **One Move, One Action**: Keep **one camera move** and **one primary action** per 10s segment to prevent subject morphing.

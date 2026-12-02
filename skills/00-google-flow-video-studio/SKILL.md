@@ -33,7 +33,7 @@ A lightweight orchestrator that routes end-to-end Google Flow AI video productio
 
 ## Global Google Flow Guardrails
 
-1. **Model & Mode Awareness**: Flow's prompt box defaults to **Nano Banana Pro** (image). Always switch to **Video -> Frames** (or **Ingredients**) before generating video. Use **Omni Flash 1.2** for 10s clips and Taiwanese Mandarin speech; use **Veo 3.1 Lite** for straightforward 4s/6s/8s clips (note: Veo 3.1 Fast/Quality & Omni Flash 1.1 retire Dec 5, 2026).
+1. **Model & Mode Awareness**: Flow's prompt box defaults to **Nano Banana Pro** (image). Always switch to **Video -> Frames** (or **Ingredients**) before generating video. Use **Omni Flash 1.2** for `3s–10s` clips and Taiwanese Mandarin speech (**Omni Extend** up to `15s` is manual and requires Plus/Pro/Ultra); use **Veo 3.1 Lite** for straightforward `4s/6s/8s` clips (note: Veo 3.1 Fast/Quality & Omni Flash 1.1 retire Dec 5, 2026).
 2. **File Naming Continuity**: Every stage MUST follow the zero-padded `snake_case` English naming convention defined in `01-flow-preproduction-planner` (`00_`, `01..N`, `90_`, `98_`, `99_`).
 3. **Resolution & Pixel Alignment**: Keep stills at `>= 1280×720` / `1920×1080` (`16:9`) or `720×1280` / `1080×1920` (`9:16`). Draft video in `360p` (`640×360` / `360×640`), then export `720p` / `1080p` (or `4K` `3840×2160` on Ultra).
 4. **Safety Compliance**: Never include realistic minors/children, real living celebrities, or graphic violence/gore in prompts; use stylized/symbolic framing instead.
