@@ -249,11 +249,16 @@
     </section>
 
     <section>
-      <h2 class="section-title">快速執行分段腳本</h2>
-      <p class="section-desc">在專案根目錄執行 Stage 1 腳本，即可取得確定性的時間軸與檔名 JSON：</p>
+      <h2 class="section-title">快速開始：範例指令與分段腳本</h2>
+      <p class="section-desc">直接複製以下範例指令給 AI，即可啟動完整 4 階段製作流程：</p>
+      <div class="code-box" style="margin-bottom: 16px;">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('prompt-ex').innerText); this.innerText='已複製'; setTimeout(()=>this.innerText='複製',1500);">複製</button>
+        <code id="prompt-ex">幫我用 Google Flow 製作一部 40 秒、16:9 的『阿嬤的古早味灶腳』日系溫馨手繪動漫風短片，需要台灣中文發音對白、人物三視圖定妝照、封面封底、首尾照片、中英文對照提示詞與背景音樂。</code>
+      </div>
+      <p class="section-desc">或於專案根目錄執行 Stage 1 腳本，取得確定性的時間軸與檔名 JSON：</p>
       <div class="code-box">
         <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cmd').innerText); this.innerText='已複製'; setTimeout(()=>this.innerText='複製',1500);">複製</button>
-        <code id="cmd">python3 skills/01-flow-preproduction-planner/scripts/plan_segments.py --duration 40 --project taipei_rainy_cafe --characters mina_trench_coat --bgm-mood warm_lo_fi_piano</code>
+        <code id="cmd">python3 skills/01-flow-preproduction-planner/scripts/plan_segments.py --duration 40 --project grandma_retro_kitchen --characters grandma_apron grandson_tshirt --bgm-mood warm_acoustic_nostalgia</code>
       </div>
     </section>
 

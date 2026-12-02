@@ -29,7 +29,7 @@ A lightweight orchestrator that routes end-to-end Google Flow AI video productio
 
 ### Example Trigger
 
-> 「幫我用 Google Flow 製作一部 40 秒、16:9 的『草木皆兵』Q 版可愛風歷史短片，需要台灣中文發音對白、人物三視圖定妝照、封面封底、首尾照片、中英文對照提示詞與背景音樂。」
+> 「幫我用 Google Flow 製作一部 40 秒、16:9 的『阿嬤的古早味灶腳』日系溫馨手繪動漫風短片，需要台灣中文發音對白、人物三視圖定妝照、封面封底、首尾照片、中英文對照提示詞與背景音樂。」
 
 ## Global Google Flow Guardrails
 
