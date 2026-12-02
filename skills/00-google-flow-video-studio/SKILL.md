@@ -1,5 +1,5 @@
 ---
-name: google-flow-video-studio
+name: 00-google-flow-video-studio
 description: Lightweight master index and orchestrator for the modular Google Flow AI video production pipeline (Omni Flash 1.2, Veo 3.1, and Nano Banana Pro). Use when the user wants an end-to-end Google Flow video workflow or needs routing to the right production stage: preproduction planning & 10s segmentation, visual assets (turnaround sheets, covers, start/end frames), bilingual motion & Taiwanese Mandarin speech prompts, or instrumental BGM & Scenebuilder/post-production mixing.
 ---
 
