@@ -1,5 +1,5 @@
 ---
-name: flow-preproduction-planner
+name: 01-flow-preproduction-planner
 description: Stage 1 of Google Flow Video Studio: topic selection, 3 catchy title/concept proposals, project parameters, 3-act story & production scriptwriting, deterministic 10-second auto-segmentation via scripts/plan_segments.py, storyboard table, and numbered English filename standard. Use when starting a new Google Flow video project or splitting a target duration into 4s/6s/8s/10s segments.
 allowed-tools: execute_bash write_to_file
 ---

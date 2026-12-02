@@ -1,5 +1,5 @@
 ---
-name: flow-bgm-and-post
+name: 04-flow-bgm-and-post
 description: Stage 4 of Google Flow Video Studio: designing full-length instrumental-only background music (BGM) prompts in Traditional Chinese and English, plus assembling cover, segment clips, BGM (20%-30% volume with fade-in/fade-out), and ending card in Scenebuilder or external editors (e.g., CapCut) into the final video.
 allowed-tools: write_to_file
 ---

@@ -1,5 +1,5 @@
 ---
-name: flow-motion-and-speech
+name: 03-flow-motion-and-speech
 description: Stage 3 of Google Flow Video Studio: writing bilingual (Traditional Chinese + English) Google Flow video motion prompts, motion-delta descriptions, explicit camera moves, embedded Taiwanese Mandarin Chinese dialogue/narration, audio directives (no music, no on-screen text), and 360p-to-1080p credit-saving workflow for Omni Flash 1.2 and Veo 3.1.
 allowed-tools: video_generation write_to_file
 ---

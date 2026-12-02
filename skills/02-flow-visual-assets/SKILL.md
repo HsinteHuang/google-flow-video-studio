@@ -1,5 +1,5 @@
 ---
-name: flow-visual-assets
+name: 02-flow-visual-assets
 description: Stage 2 of Google Flow Video Studio: generating character turnaround sheets (人物三視圖定妝照), cover & ending cards (封面/封底), and matched start & end frame pairs (首尾照片) using Nano Banana Pro / image_gen. Enforces character consistency (Invariant Descriptor Blocks, Ingredients), start-to-end frame editing, still-image QA, and Google Flow safety compliance.
 allowed-tools: image_gen write_to_file
 ---
