@@ -90,3 +90,8 @@ google-flow-video-studio/
 > 「幫我用 Google Flow 製作一部 40 秒、16:9 的『阿嬤的古早味灶腳』日系溫馨手繪動漫風短片，需要台灣中文發音對白、人物三視圖定妝照、封面封底、首尾照片、中英文對照提示詞與背景音樂。」
 
 如果只需要單一階段（例如只要拆 10 秒分段、或只要寫 Flow 動態提示詞），也可以只載入 `skills/01-...` 到 `skills/04-...` 中對應的資料夾。
+
+### 參考來源（References）
+
+- https://youtu.be/jtyfflboFOA
+- https://youtu.be/V5zjij60emQ
