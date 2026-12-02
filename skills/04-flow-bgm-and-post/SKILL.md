@@ -39,5 +39,6 @@ Design one cohesive BGM track spanning total duration `T` with matching **genre,
    - Apply **Fade-In** at the start and **Fade-Out** at the ending card.
 3. **Quality Review**:
    - Watch once **without sound** (check visual continuity and cuts) and once **without picture** (check dialogue clarity, SFX balance, and BGM ducking).
-4. **Final Export**:
+4. **Final Export & SynthID Disclosure**:
    - Export as `99_final_<project_slug>_<T>s.mp4`.
+   - **SynthID Disclosure**: Google Flow outputs embed a **SynthID** watermark—when uploading to YouTube or social platforms, remember to check the **"AI-generated or altered content" (AI 生成或修改內容)** disclosure label.

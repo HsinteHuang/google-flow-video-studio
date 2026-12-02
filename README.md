@@ -26,6 +26,7 @@ When executing Stage 1, run:
 python3 skills/01-flow-preproduction-planner/scripts/plan_segments.py \
   --duration <TOTAL_SECONDS> \
   --project <project_slug> \
+  --locations <loc_slugs...> \
   --characters <char_slugs...> \
   --bgm-mood <mood_slug>
 ```
@@ -34,13 +35,15 @@ If the runtime environment does not support executing Python, compute segments d
 ### 3. Non-Negotiable Google Flow Rules
 
 - **Default Model Switch**: Flow's prompt box opens on **Nano Banana Pro** (image). Always instruct switching to **Video → Frames** (or **Ingredients**).
-- **Video Model Selection**: Prefer **Omni Flash 1.2** (`3s–10s`, Taiwanese Mandarin speech, `360p` draft at half credits of `720p`, Ingredients at any length; **Omni Extend** up to `15s` is manual and requires Google AI Plus/Pro/Ultra) or **Veo 3.1 Lite** (`4s/6s/8s`, `Extend` on `8s` clips; Ingredients mode is `8s` only). *Veo 3.1 Fast/Quality and Omni Flash 1.1 retire Dec 5, 2026.*
-- **Start/End Frame Continuity**: Never generate an End Frame from scratch—always edit from the Start Frame (`image_references`) with delta-only prompts. Keep one camera move and one primary action per `10s` segment.
-- **Taiwanese Mandarin Speech**: Embed quoted dialogue directly in every segment prompt with `spoken in natural Taiwanese Mandarin Chinese`, paced at **~25–35 Traditional Chinese characters per 10s**.
-- **Audio & Text Hygiene**: Append `no music, no on-screen text` to Flow video prompts when layering an external BGM track; enforce `instrumental only, no vocals` on BGM prompts.
-- **Naming Standard**: Zero-padded `snake_case` English filenames (`00_char_...`, `00_cover_...`, `NN_segNN_...`, `90_bgm_...`, `98_ending_...`, `99_final_...`).
-- **Resolution & Pixel Standard**: Generate still frames at `>= 1280×720` / `1920×1080` (`16:9`) or `720×1280` / `1080×1920` (`9:16`). Test video at `360p` (`640×360` / `360×640`), then export `720p`, `1080p`, or `4K` (`3840×2160`).
-- **Safety Compliance**: Never depict realistic minors/children, real living celebrities, or graphic violence/gore.
+- **Video Model Selection**: Prefer **Omni Flash 1.2** (`3s–10s`, Taiwanese Mandarin speech, `360p` draft at 8 credits vs `720p` at 24 credits, Ingredients at any length; **Omni Extend** up to `15s` is manual and requires Google AI Plus/Pro/Ultra) or **Veo 3.1 Lite** (`4s/6s/8s`, `Extend` on `8s` clips; Ingredients mode is `8s` only). *Veo 3.1 Fast/Quality and Omni Flash 1.1 retire Dec 5, 2026.*
+- **Empty Location + Start/End Frame Dual-Lock**: Generate an unpeopled location reference (`00_loc_...`) + turnaround sheets (`00_char_...` for characters appearing `>= 2` times; max 5 Ingredients per shot). Always edit End Frames from Start Frames—never generate from scratch.
+- **Position, Anti-Clipping & Camera Lock**: Flow does not remember character positions across shots. Every Start/End/Video prompt must state who is where (standing/sitting), include anti-clipping cues (`without clipping through chairs or people`), and lock camera (`Static camera, do not cut or switch camera angles`).
+- **Taiwanese Mandarin Speech**: Embed quoted dialogue directly in every segment prompt with `spoken in natural Taiwanese Mandarin Chinese`, paced at **<= 15 Traditional Chinese characters per 10s** (`說：「...」`).
+- **Audio & Text Hygiene**: Avoid close-ups of Chinese text and end image prompts with `no text, no on-screen text`. Append `no music, no on-screen text` to Flow video prompts; enforce `instrumental only, no vocals` on BGM prompts.
+- **Naming Standard**: Zero-padded `snake_case` English filenames (`00_loc_...`, `00_char_...`, `00_cover_...`, `NN_segNN_...`, `90_bgm_...`, `98_ending_...`, `99_final_...`).
+- **Tiered Resolution & Download Wait**: Keep stills `>= 1280×720` / `1920×1080` (`16:9`) or `720×1280` / `1080×1920` (`9:16`). Close-ups draft at `360p` (8 credits) then download `720p` (wait 20s–2m without switching clips); wide/crowd shots generate directly at `720p` (24 credits).
+- **Safety & SynthID Disclosure**: Never depict realistic minors/children, real living celebrities, or graphic violence/gore. Disclose SynthID AI-generated content when uploading to YouTube/social platforms.
+- **Worked Example**: See [worked_example_pineapple_law.md](skills/00-google-flow-video-studio/references/worked_example_pineapple_law.md).
 
 ---
 

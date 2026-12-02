@@ -222,28 +222,28 @@
       <p class="section-desc">已通過 10 輪規則審核的實戰規範：</p>
       <div class="rules-grid">
         <div class="rule-item">
-          <strong>1. 務必切換模式</strong>
-          <span>Flow 預設為 Nano Banana Pro（生圖），算影片前需手動改為 <code>Video → Frames</code> 或 <code>Ingredients</code>。</span>
+          <strong>1. 空景＋首尾幀雙重鎖定</strong>
+          <span>先生無人空景圖（<code>00_loc_</code>）＋ 2 次以上角色定妝照（<code>00_char_</code>，單次最多 5 個素材）；尾幀必須上傳首幀微調，絕不重頭另生。</span>
         </div>
         <div class="rule-item">
           <strong>2. 選對模型與片長（含 Omni Extend）</strong>
-          <span>10 秒與台灣中文對白首選 <strong>Omni Flash 1.2</strong>（3–10 秒）；付費方案（Plus/Pro/Ultra）可於生成後<strong>手動點擊 Extend</strong> 延伸至 15 秒（不會自動啟用）。4/6/8 秒可用 <strong>Veo 3.1 Lite</strong>。</span>
+          <span>10 秒與台灣中文對白首選 <strong>Omni Flash 1.2</strong>（免費 3–10 秒）；付費方案可於生成後<strong>手動點擊 Extend</strong> 延伸至 15 秒（不會自動啟用）。</span>
         </div>
         <div class="rule-item">
-          <strong>3. 像素與解析度（360p 草稿 → 1080p）</strong>
-          <span>底圖建議 <code>1280×720</code> 或 <code>1920×1080</code>（直式 <code>720×1280</code> / <code>1080×1920</code>）；影片先用 <code>360p</code>（<code>640×360</code>）測試，確認後升 <code>720p / 1080p</code>（Ultra 支援 4K <code>3840×2160</code>）。</span>
+          <strong>3. 畫質與點數分級（保人臉省點數）</strong>
+          <span>近景／特寫用 <code>360p</code>（8 點）生成再升級下載 <code>720p</code>（約等 20 秒～2 分鐘，勿切換影片）；遠景／群戲小臉直接用 <code>720p</code>（24 點）避免人臉糊掉。</span>
         </div>
         <div class="rule-item">
-          <strong>4. 台灣中文語速控制</strong>
-          <span>每 10 秒台詞控制在 <strong>25–35 個繁體中文字</strong>，以引號內嵌於 prompt 並註明 <code>spoken in natural Taiwanese Mandarin Chinese</code>。</span>
+          <strong>4. 台詞 15 字內＋防穿模＋鎖鏡頭</strong>
+          <span>10 秒台詞限 <strong>15 字內</strong>並寫 <code>說：「...」（台灣中文自然發音）</code>；每鏡必寫站坐位置、防穿模與 <code>鏡頭固定，不要切換角度</code>。</span>
         </div>
         <div class="rule-item">
-          <strong>5. 音訊與字幕防衝突</strong>
-          <span>需要外掛 BGM 時，影片 prompt 務必加上 <code>no music, no on-screen text</code>；BGM 提示詞則鎖定 <code>instrumental only, no vocals</code>。</span>
+          <strong>5. 避拍文字與音訊隔離</strong>
+          <span>不拍中文文件特寫，生圖加 <code>畫面裡不要有任何文字</code>；影片加 <code>no music, no on-screen text</code>，BGM 鎖定 <code>instrumental only, no vocals</code>。</span>
         </div>
         <div class="rule-item">
-          <strong>6. 統一英文編號檔名</strong>
-          <span>依 <code>00_char_</code>、<code>00_cover_</code>、<code>01_seg01_</code>、<code>90_bgm_</code>、<code>98_ending_</code>、<code>99_final_</code> 命名，剪輯排序零混亂。</span>
+          <strong>6. 統一檔名與 SynthID 揭露</strong>
+          <span>依 <code>00_loc_</code>、<code>00_char_</code>、<code>01_seg01_</code>、<code>90_bgm_</code>、<code>99_final_</code> 命名；上傳 YouTube 等平台記得勾選 AI 生成內容揭露（SynthID 浮水印）。</span>
         </div>
       </div>
     </section>

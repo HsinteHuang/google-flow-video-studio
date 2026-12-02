@@ -38,6 +38,7 @@ def plan_segments(
     project_slug: str,
     segment_len: int = 10,
     characters: list[str] | None = None,
+    locations: list[str] | None = None,
     bgm_mood: str = "cinematic_instrumental",
 ) -> dict:
     if total_seconds <= 0:
@@ -49,6 +50,10 @@ def plan_segments(
     mood_slug = slugify(bgm_mood)
     num_segments = math.ceil(total_seconds / segment_len)
     time_width = 3 if total_seconds >= 100 else 2
+
+    loc_files = []
+    for idx, loc in enumerate(locations or ["main_location"], start=1):
+        loc_files.append(f"00_loc_{idx:02d}_{slugify(loc)}.png")
 
     char_files = []
     for idx, ch in enumerate(characters or ["protagonist_main_look"], start=1):
@@ -82,6 +87,7 @@ def plan_segments(
         "segment_length_sec": segment_len,
         "total_segments": num_segments,
         "cover_filename": f"00_cover_01_{project}.png",
+        "location_files": loc_files,
         "character_files": char_files,
         "bgm_filename": f"90_bgm_01_{mood_slug}_{total_seconds:0{time_width}d}s.mp3",
         "ending_filename": f"98_ending_01_{project}.png",
@@ -95,7 +101,8 @@ def main() -> None:
     parser.add_argument("--duration", type=int, required=True, help="Total video duration in seconds.")
     parser.add_argument("--project", type=str, default="flow_project", help="Human-readable English project slug.")
     parser.add_argument("--segment-len", type=int, default=10, help="Seconds per segment (default: 10).")
-    parser.add_argument("--characters", nargs="*", help="Character look slugs, e.g., mina_trench_coat leo_jacket.")
+    parser.add_argument("--characters", nargs="*", help="Character look slugs, e.g., advisor_chen grad_student_xiaoqi.")
+    parser.add_argument("--locations", nargs="*", help="Empty location slugs, e.g., law_college_seminar_room.")
     parser.add_argument("--bgm-mood", type=str, default="cinematic_instrumental", help="BGM mood slug.")
     args = parser.parse_args()
     result = plan_segments(
@@ -103,6 +110,7 @@ def main() -> None:
         project_slug=args.project,
         segment_len=args.segment_len,
         characters=args.characters,
+        locations=args.locations,
         bgm_mood=args.bgm_mood,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
